@@ -57,7 +57,7 @@ h3{font-size:16px;font-weight:700;color:var(--cu);margin:24px 0 4px;padding-left
 .scope::after{content:"";position:absolute;top:0;bottom:0;width:70px;background:linear-gradient(90deg,transparent,rgba(232,146,79,.2),transparent);animation:sw 5s linear infinite}
 .wv{margin:0;height:96px;width:100%;display:block}.wv path{animation:sc 6s linear infinite}
 .meta{display:flex;gap:12px;margin-bottom:6px}.meta>div{min-width:200px}
-.bolt{vertical-align:-3px;margin-right:6px;animation:fk 3.2s infinite}
+
 .cd{height:46px;position:relative}.cd::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
 .cd::after{content:"";position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--cu);box-shadow:0 0 12px 4px var(--cu);animation:pz 2.2s linear infinite}
 .tf{position:absolute;right:26px;top:70px;opacity:.9}.tf .core{fill:none;stroke:var(--st);stroke-width:3}.tf .coil{fill:none;stroke:var(--cu);stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:5 4;animation:fl 1s linear infinite}.tf .coil.s{animation-duration:1.6s;stroke:var(--st)}
@@ -102,8 +102,8 @@ section.arrive,.lab.arrive{animation:arr 1.5s ease-out}
 @media print{.lab{display:block;animation:none;page-break-after:always}.tabs{display:none}header,.noprint{display:none}body{background:#fff;color:#000}section{box-shadow:none;border-radius:0;break-inside:avoid-page;page-break-after:always;padding:0}.lab[data-n]::before{display:none}.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:0}.e{background:none}.e:empty{display:none}.cd,.tf,#bg,#sw,#pg{display:none}h2::after{transform:scaleX(1)}}
 </style></head><body>
 <div id="bg" aria-hidden="true"></div><div id="sw" aria-hidden="true"></div>
-<header><i id="pg"></i><div class="bar"><b><svg class="bolt" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#e8924f"></path></svg>EE 322L Portfolio</b><span id="msg">Edits save automatically in this browser</span>
-<button id="exh">Download HTML</button><button id="exl">Final (read-only)</button><button id="exp">Export JSON</button><button id="imp">Import JSON</button><button id="th">Theme</button><button id="rs">Reset</button>
+<header><i id="pg"></i><div class="bar"><b>EE 322L Portfolio</b><span id="msg">Edits save automatically in this browser</span>
+<button id="exh">Download HTML</button><button id="exl">Final (read-only)</button><button id="exp">Export JSON</button><button id="imp">Import JSON</button><button id="rs">Reset</button>
 <input type="file" id="fi" accept=".json" hidden=""></div><nav id="nav"></nav></header>
 <main id="app"></main>
 <script>
@@ -194,7 +194,7 @@ function get(p){return p.split(".").reduce((o,k)=>o&&o[k],S)}
 function set(p,v){const ks=p.split(".");const l=ks.pop();ks.reduce((o,k)=>o[k]=o[k]||{},S)[l]=v}
 const W=ph=>{let d="";for(let x=0;x<=1200;x+=6){d+=(x?"L":"M")+x+" "+(40-32*Math.sin(x/600*4*Math.PI-ph)).toFixed(1)}return d};
 function render(){
- const nav=[["cover","Cover"],["toc","Contents"],["about","About Me"],["overview","Overview"],["labs","Lab Activities"],["project","Project"],["reflection","Reflection"],["references","References"]];
+ const nav=[["cover","Home"],["toc","Contents"],["about","About Me"],["overview","Overview"],["labs","Lab Activities"],["project","Project"],["reflection","Reflection"],["references","References"]];
  document.getElementById("nav").innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join("");
  let h=`<section id="cover" class="cover"><div class="lam"></div><div class="cin"><div><div class="sub">Bicol University, College of Engineering<br>Electrical Engineering Department, Legazpi City, Albay</div><h1>Laboratory Portfolio</h1><div class="course">EE 322L – Electrical Apparatus and Devices Laboratory</div><div class="gr">${E("cv.gr","Greeting","gt")}${E("cv.intro","Short introduction")}</div></div><div class="plate"><i class="rv a"></i><i class="rv b"></i><i class="rv c"></i><i class="rv d"></i><div class="fr" id="fr" role="button" tabindex="0" aria-label="Add or change your photo"></div><button class="noprint frx" id="frx" hidden>Remove</button><input type="file" accept="image/*" hidden id="cvu"><div class="pl">${E("cv.cap","Add a caption")}</div></div><div class="full scope"><svg class="wv" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="${W(0)}" stroke="#e8924f" fill="none" stroke-width="3"/><path d="${W(2.094)}" stroke="#6fb0dc" fill="none" stroke-width="3"/><path d="${W(4.188)}" stroke="#d8e4f0" fill="none" stroke-width="3"/></svg></div><div class="full who">${E("cv.nm","Student name","nm")}${E("cv.sc","Year and section")}${E("cv.ins","Instructor")}${E("cv.ay","Academic year and semester")}</div></div></section>
  <section id="toc" class="toc"><h2>Table of contents</h2><a href="#about"><i></i><span>About me</span></a><a href="#overview"><i></i><span>Course overview</span></a>${L.map((l,i)=>`<a href="#lab${i+1}"><i>${i+1}</i><span>${esc(l.t)}</span></a>`).join("")}<a href="#project"><i></i><span>Project capsule</span></a><a href="#reflection"><i></i><span>Overall reflection and learning insights</span></a><a href="#references"><i></i><span>References</span></a></section>
@@ -231,7 +231,7 @@ async function build(locked){const c=document.documentElement.cloneNode(true);["
 const bl=document.getElementById("exl");bl.onclick=async()=>{if(!bl.dataset.s){bl.dataset.s=1;bl.textContent="Click again to confirm";setTimeout(()=>{delete bl.dataset.s;bl.textContent="Final (read-only)"},4000);return}delete bl.dataset.s;bl.textContent="Final (read-only)";const h=await build(true);if(!h){msg("Could not build the final file");return}msg((await dl("EE322L-Portfolio-FINAL-"+(S.cv.nm||"student").replace(/\W+/g,"-")+".html",h,"text/html"))?"Final read-only file saved. Submit that file.":"Download failed")};
 document.getElementById("imp").onclick=()=>document.getElementById("fi").click();
 document.getElementById("fi").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=JSON.parse(JSON.stringify(DEF));merge(S,JSON.parse(r.result));render();save();msg("Imported")}catch(x){msg("Not a valid portfolio file")}};r.readAsText(f);e.target.value=""};
-document.getElementById("th").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).colorScheme==="dark";r.dataset.theme=d?"light":"dark"};
+
 document.getElementById("rs").onclick=()=>{const b=document.getElementById("rs");if(b.dataset.s){S=JSON.parse(JSON.stringify(DEF));try{localStorage.removeItem(KEY)}catch(e){}render();b.textContent="Reset";delete b.dataset.s;msg("Reset to starter content")}else{b.dataset.s=1;b.textContent="Click again to erase all edits"}};
 
 function pgal(i){const g=document.getElementById("pg"+i);if(!g)return;g.innerHTML="";(S.pj["g"+i]||[]).forEach((s,j)=>{const f=document.createElement("figure"),im=document.createElement("img"),b=document.createElement("button");im.src=s;im.alt="Project image "+(j+1);b.textContent="×";b.className="noprint";b.onclick=()=>{S.pj["g"+i].splice(j,1);pgal(i);save()};f.append(im,b);g.append(f)})}
